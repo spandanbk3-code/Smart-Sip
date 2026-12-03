@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartSip | Hydration companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Side menu -->
+    <aside>
+      <a class="logo" href="#">◉ smart<span>sip</span></a>
+      <div class="profile"><b>Welcome back</b><small>Your hydration space</small></div>
+      <nav>
+        <a class="active" href="#home">⌂ Overview</a>
+        <a href="#activity">◷ Today's activity</a>
+        <a href="#settings">⚙ Preferences</a>
+      </nav>
+      <div class="tip">
+        <b>✦ A little reminder</b>
+        <p>Small sips throughout the day can help you build a healthy routine.</p>
+      </div>
+      <small class="foot">SMARTSIP · PRODUCT CONCEPT</small>
+    </aside>
+
+    <main id="home">
+      <header>
+        <div>
+          <small class="eyebrow">YOUR DAILY WELLNESS</small>
+          <h1>Hydration, made <em>simple.</em></h1>
+          <p>A little progress adds up. Let's make today a good one.</p>
+        </div>
+        <div class="top">
+          <span class="chip" id="today"></span>
+          <span class="chip" id="connection">● Bottle not connected</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <!-- Daily progress and quick logging -->
+        <article class="card">
+          <div class="heading">
+            <div><small class="eyebrow">DAILY HYDRATION</small><h2>Your progress</h2></div>
+            <span class="icon">≈</span>
+          </div>
+          <div class="progress">
+            <div class="glass"><div id="water"></div><b id="percent">0%</b></div>
+            <div class="numbers">
+              <strong><span id="consumed">0</span> <small>ml</small></strong>
+              <p>of <b id="goalText">2,000</b> ml daily goal</p>
+              <div class="track"><i id="bar"></i></div>
+              <p><b id="left">2,000 ml</b> left to reach your goal</p>
+              <button id="log">＋ Log a drink (250 ml)</button>
+            </div>
+          </div>
+          <div class="quick">
+            <span>Quick add</span>
+            <button data-ml="150">+150 ml</button>
+            <button data-ml="250">+250 ml</button>
+            <button data-ml="500">+500 ml</button>
+          </div>
+          <p class="note">Drink logging is a preview feature while the product owner decides if it belongs in version 1.</p>
+        </article>
+
+        <!-- Demo bottle: reminder light, dismiss, pause -->
+        <article class="card bottle-card">
+          <div class="heading">
+            <div><small class="eyebrow">YOUR SMART BOTTLE</small><h2>Meet your Sip</h2></div>
+            <span class="demo">● DEMO</span>
+          </div>
+          <div class="bottle-stage">
+            <div class="bottle">
+              <div class="cap"></div>
+              <div class="neck"></div>
+              <div class="body"><b>SMART<br>SIP</b><i id="light"></i><small>HYDRATE WELL</small></div>
+            </div>
+          </div>
+          <div class="bottle-row">
+            <div><small>Reminder light</small><b id="lightStatus">Ready</b></div>
+            <div class="bottle-actions">
+              <button class="outline" id="dismiss" hidden>Dismiss reminder</button>
+              <button class="outline" id="pause">Pause reminders</button>
+              <button class="outline" id="connect">Connect bottle</button>
+            </div>
+          </div>
+          <p class="note">Reminder timer is real. The bottle connection is a demo — no hardware is connected.</p>
+        </article>
+      </section>
+
+      <section class="stats">
+        <article class="stat">
+          <span>↗</span>
+          <div><small>Today's drinks</small><b id="count">0</b><small>logged entries</small></div>
+        </article>
+        <article class="stat">
+          <span>◷</span>
+          <div><small>Reminder interval</small><b id="intervalStat">30 min</b><small id="nextText">based on your settings</small></div>
+        </article>
+        <article class="stat">
+          <span>♧</span>
+          <div><small>Daily goal</small><b id="goalStat">2,000 ml</b><small>your personal target</small></div>
+        </article>
+      </section>
+
+      <section class="lower">
+        <!-- Today's activity -->
+        <article class="card" id="activity">
+          <div class="heading">
+            <div><small class="eyebrow">YOUR ROUTINE</small><h2>Today's activity</h2></div>
+            <span class="demo">TODAY</span>
+          </div>
+          <div id="entries" class="entries">
+            <div class="empty">◌<b>No drinks logged yet</b><small>Your drinks will appear here.</small></div>
+          </div>
+          <button class="outline undo" id="undo">Undo last drink</button>
+        </article>
+
+        <!-- Reminder settings -->
+        <article class="card" id="settings">
+          <div class="heading">
+            <div><small class="eyebrow">STAY ON TRACK</small><h2>Reminder settings</h2></div>
+            <span class="icon">♧</span>
+          </div>
+          <label class="toggle">
+            <span><b>Gentle reminders</b><small>Get a nudge to take a sip</small></span>
+            <input id="reminders" type="checkbox" checked>
+          </label>
+          <div class="field">
+            <label for="interval">Remind me every</label>
+            <select id="interval">
+              <option value="1">1 minute (test)</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="90">90 minutes</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="goal">Daily water goal (ml)</label>
+            <input id="goal" type="number" min="250" max="6000" step="250" value="2000">
+          </div>
+          <button id="save" class="save">Save preferences</button>
+          <p class="note" id="saved">Preferences are saved on this device.</p>
+        </article>
+      </section>
+
+      <footer>Designed for better habits, one sip at a time. <span>SMARTSIP © 2026</span></footer>
+    </main>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
